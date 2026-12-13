@@ -1,0 +1,51 @@
+# GoalRoute configuration
+# Edit capacities/efficiencies to match your real subscriptions and quotas.
+
+batteries:
+  GPT:
+    capacity: 500000
+    available: 350000
+    recharge_hours: 24
+    efficiency_score: 91
+  Claude:
+    capacity: 400000
+    available: 260000
+    recharge_hours: 24
+    efficiency_score: 94
+  Gemini:
+    capacity: 600000
+    available: 480000
+    recharge_hours: 24
+    efficiency_score: 86
+  Antigravity:
+    capacity: 300000
+    available: 120000
+    recharge_hours: 12
+    efficiency_score: 88
+
+# Route profiles: multipliers applied to the balanced baseline estimate.
+routes:
+  fast:
+    label: "Route A — Fast"
+    time_factor: 0.5        # half the balanced duration
+    cost_factor: 1.45       # more parallel agents, more retries
+    quality: 80
+  balanced:
+    label: "Route B — Balanced"
+    time_factor: 1.0
+    cost_factor: 1.0
+    quality: 90
+  economic:
+    label: "Route C — Economic"
+    time_factor: 1.5
+    cost_factor: 0.65       # smaller models, fewer iterations
+    quality: 70
+
+estimator:
+  # Planning-cost model (tokens). Planning is never free: GoalRoute meters it.
+  prompt_analysis_base: 120
+  reasoning_per_complexity_point: 390
+  plan_generation_base: 900
+  # Execution model
+  tokens_per_complexity_point: 17700
+  days_per_complexity_point: 1.7
