@@ -23,7 +23,7 @@ models, three route options, the ETA, and a **Goal Fuel Score**.
 ## Quick start (dashboard)
 
 ```bash
-git clone <your-fork-url> GoalRoute
+git clone https://github.com/maincell1968-coder/GoalRoute.git GoalRoute
 cd GoalRoute
 pip install -r requirements.txt
 streamlit run app.py
@@ -79,8 +79,20 @@ for fuel is still arriving later.
 
 ## Screenshots
 
-<!-- Placeholder: drop dashboard / routes / batteries screenshots here. -->
-_Screenshots coming with the first release._
+**Dashboard** — the trip at a glance: destination, Goal Fuel Score, ETA,
+and where the fuel goes (planning vs execution).
+
+![GoalRoute dashboard](docs/screenshots/dashboard.png)
+
+**Routes** — Fast, Balanced and Economic compared on time, execution
+cost and quality, with the recommended route starred.
+
+![GoalRoute routes](docs/screenshots/routes.png)
+
+**Batteries** — every model in the fleet: charge, efficiency, recharge
+time and wait for this trip.
+
+![GoalRoute token batteries](docs/screenshots/batteries.png)
 
 ## Tests
 
